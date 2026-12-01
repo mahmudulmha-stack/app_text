@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Hisab Tracker — Pixenix</title>
+<meta name="description" content="Personal Hisab Tracker — আয়-ব্যয়, ধার-দেনা, বাজেট, নোট ও রিপোর্ট সহজে রাখার অ্যাপ।">
+<link rel="icon" href="logo_mark.png">
+<style>
+  :root {
+    --teal: #00695c;
+    --teal-2: #26a69a;
+    --teal-3: #4dd0c4;
+    --ink: #0f2e2b;
+    --muted: #5f6f6d;
+    --bg: #f4f7f6;
+    --card: #ffffff;
+    --line: #e0e8e6;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Bengali", "Bangla Sangam MN", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+  a { color: var(--teal); }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    background: rgba(255,255,255,.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  header .wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 66px;
+  }
+  header img { width: 36px; height: 36px; object-fit: contain; }
+  header strong { font-size: 17px; letter-spacing: .2px; }
+  header .spacer { flex: 1; }
+  header a.nav {
+    font-size: 14px;
+    text-decoration: none;
+    color: var(--muted);
+    padding: 8px 12px;
+    border-radius: 999px;
+  }
+  header a.nav:hover { background: #e8f3f1; color: var(--teal); }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 56px;
+    align-items: center;
+    padding: 72px 0 56px;
+  }
+  .hero-art {
+    background: linear-gradient(145deg, #ffffff, #e8f4f1);
+    border-radius: 36px;
+    padding: 34px;
+    box-shadow: 0 24px 60px rgba(0, 80, 70, .14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-art img { width: 100%; max-width: 250px; height: auto; }
+  .badge {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    color: var(--teal);
+    background: #e0f2ef;
+    border-radius: 999px;
+    padding: 6px 12px;
+    margin-bottom: 14px;
+  }
+  h1 { font-size: 44px; line-height: 1.12; margin: 0 0 14px; letter-spacing: -.5px; }
+  .hero p { font-size: 18px; color: var(--muted); margin: 0 0 26px; max-width: 560px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 13px 22px;
+    border-radius: 14px;
+    background: var(--teal);
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(0,105,92,.25);
+  }
+  .btn:hover { background: #00564b; }
+  .btn.ghost {
+    background: #fff;
+    color: var(--teal);
+    border: 1px solid #cfe3df;
+    box-shadow: none;
+  }
+  .btn.ghost:hover { background: #f0f8f6; }
+
+  section { padding: 56px 0; }
+  .section-title { font-size: 28px; margin: 0 0 8px; letter-spacing: -.3px; }
+  .section-sub { color: var(--muted); margin: 0 0 28px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 22px;
+  }
+  .card .ico {
+    width: 42px; height: 42px;
+    display: flex; align-items: center; justify-content: center;
+    background: #e0f2ef;
+    border-radius: 12px;
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 16.5px; }
+  .card p { margin: 0; font-size: 14px; color: var(--muted); }
+
+  .strip {
+    background: linear-gradient(120deg, #043b3a, #00695c 60%, #26a69a);
+    color: #fff;
+    border-radius: 26px;
+    padding: 34px 36px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .strip h2 { margin: 0 0 6px; font-size: 24px; }
+  .strip p { margin: 0; color: #d6efeb; font-size: 15px; max-width: 640px; }
+  .strip .spacer { flex: 1; }
+  .strip .btn { background: #fff; color: var(--teal); box-shadow: none; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 28px 0 40px;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  footer a { color: var(--teal); text-decoration: none; }
+  footer .spacer { flex: 1; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 32px; padding: 44px 0 36px; }
+    .hero-art { max-width: 280px; margin: 0 auto; }
+    h1 { font-size: 34px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .strip { padding: 26px; }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    header a.nav { display: none; }
+    h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img src="logo_mark.png" alt="Pixenix logo">
+    <strong>Pixenix</strong>
+    <span class="spacer"></span>
+    <a class="nav" href="#features">Features</a>
+    <a class="nav" href="https://sites.google.com/view/personal-hisab-tracker">Privacy</a>
+    <a class="nav" href="#contact">Contact</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-art">
+      <img src="logo_mark.png" alt="Personal Hisab Tracker">
+    </div>
+    <div>
+      <span class="badge">Android app</span>
+      <h1>Personal Hisab Tracker</h1>
+      <p>আয়-ব্যয়, ধার-দেনা, বাজেট, নোট ও রিপোর্ট — সহজে হিসাব রাখুন। আপনার সব তথ্য আপনার ডিভাইসেই থাকে, কোনো অ্যাকাউন্ট লাগে না।</p>
+      <div class="actions">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.pixenix.personal_hisab_tracker">Google Play-তে দেখুন</a>
+        <a class="btn ghost" href="https://sites.google.com/view/personal-hisab-tracker">Privacy Policy</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2 class="section-title">এক অ্যাপে পুরো হিসাব</h2>
+    <p class="section-sub">দৈনন্দিন খরচ থেকে মাসিক বাজেট — সব এক জায়গায়।</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">💰</div>
+        <h3>আয় ও ব্যয়</h3>
+        <p>ক্যাটাগরি, নোট ও তারিখসহ লেনদেন লিখুন; ক্যাশ ব্যালেন্স এক নজরে দেখুন।</p>
+      </div>
+      <div class="card">
+        <div class="ico">🤝</div>
+        <h3>পাওনা ও দেনা</h3>
+        <p>কে কত টাকা পাবে বা দেবে, পরিশোধের ইতিহাসসহ Track করুন।</p>
+      </div>
+      <div class="card">
+        <div class="ico">🐷</div>
+        <h3>মাসিক বাজেট</h3>
+        <p>বাজেট নির্ধারণ করুন, খরচের তুলনা ও বাকি টাকা দেখুন।</p>
+      </div>
+      <div class="card">
+        <div class="ico">📝</div>
+        <h3>নোট</h3>
+        <p>মনে রাখার মতো যেকোনো তথ্য লিখে রাখুন।</p>
+      </div>
+      <div class="card">
+        <div class="ico">📊</div>
+        <h3>রিপোর্ট</h3>
+        <p>মাসিক তুলনা, খরচের বিশ্লেষণ, ৬/১২ মাসের ট্রেন্ড ও টপ খরচ।</p>
+      </div>
+      <div class="card">
+        <div class="ico">🔒</div>
+        <h3>প্রাইভেসি</h3>
+        <p>অ্যাপ লক (PIN/biometric), ডার্ক মোড, বাংলা/ইংরেজি — ডেটা শুধু ডিভাইসে।</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="strip">
+      <div>
+        <h2>আজই হিসাব রাখা শুরু করুন</h2>
+        <p>Personal Hisab Tracker — Google Play থেকে ফ্রি ডাউনলোড করুন।</p>
+      </div>
+      <span class="spacer"></span>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.pixenix.personal_hisab_tracker">Google Play</a>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <span>© 2026 Pixenix · Personal Hisab Tracker</span>
+    <span class="spacer"></span>
+    <a href="mailto:mahmudul.mha@gmail.com">mahmudul.mha@gmail.com</a>
+    <a href="https://sites.google.com/view/personal-hisab-tracker">Privacy Policy</a>
+  </div>
+</footer>
+
+</body>
+</html>
